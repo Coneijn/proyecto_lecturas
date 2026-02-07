@@ -1,0 +1,47 @@
+[02-Jan-2026 21:09:13 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 84
+[02-Jan-2026 21:09:31 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 84
+[02-Jan-2026 21:09:36 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 84
+[02-Jan-2026 21:09:39 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 84
+[02-Jan-2026 21:10:14 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 86
+[02-Jan-2026 21:10:19 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 86
+[02-Jan-2026 21:10:20 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 86
+[02-Jan-2026 21:10:22 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 86
+[02-Jan-2026 21:10:41 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 86
+[02-Jan-2026 21:10:45 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 86
+[02-Jan-2026 21:10:52 America/Mexico_City] PHP Warning:  Undefined variable $num_lecturas in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 86
+[04-Jan-2026 11:32:08 America/Mexico_City] PHP Warning:  Undefined variable $user_id in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php on line 46
+[04-Jan-2026 11:32:08 America/Mexico_City] PHP Warning:  Undefined variable $calif_gral in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php on line 113
+[04-Jan-2026 11:32:22 America/Mexico_City] PHP Warning:  Undefined variable $user_id in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php on line 46
+[04-Jan-2026 11:32:22 America/Mexico_City] PHP Warning:  Undefined variable $calif_gral in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php on line 113
+[04-Jan-2026 11:59:37 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "\" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/admin.php on line 96
+[04-Jan-2026 11:59:42 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "\" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/admin.php on line 96
+[04-Jan-2026 12:00:11 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "\" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/admin.php on line 96
+[04-Jan-2026 12:00:50 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "\" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/admin.php on line 96
+[04-Jan-2026 12:02:03 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "\" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/admin.php on line 96
+[04-Jan-2026 12:02:04 America/Mexico_City] PHP Parse error:  syntax error, unexpected token "\" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/admin.php on line 96
+[14-Jan-2026 21:20:53 America/Mexico_City] PHP Warning:  Undefined array key "fuente" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 22
+[14-Jan-2026 21:21:09 America/Mexico_City] PHP Warning:  Undefined array key "fuente" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 22
+[14-Jan-2026 22:48:58 America/Mexico_City] PHP Warning:  Undefined array key "fuente" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 22
+[14-Jan-2026 23:46:58 America/Mexico_City] PHP Warning:  Undefined array key "fuente" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 22
+[15-Jan-2026 11:18:32 America/Mexico_City] PHP Warning:  Undefined array key "fuente" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 22
+[15-Jan-2026 11:56:38 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '6-2' for key 'uk_lectura_orden' in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php:33
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php(33): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php on line 33
+[15-Jan-2026 11:56:50 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '6-2' for key 'uk_lectura_orden' in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php:33
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php(33): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php on line 33
+[15-Jan-2026 12:07:34 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '6-2' for key 'uk_lectura_orden' in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php:33
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php(33): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php on line 33
+[15-Jan-2026 14:51:29 America/Mexico_City] PHP Warning:  Undefined array key "fuente" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/lecturas_gestion_profesor.php on line 22
+[15-Jan-2026 15:07:05 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '7-1' for key 'uk_lectura_orden' in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php:33
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php(33): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/configurar_actividades_profesor.php on line 33

@@ -1,0 +1,64 @@
+[18-Dec-2025 15:47:37 America/Mexico_City] PHP Warning:  Undefined variable $pdo in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:47:37 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php:15
+Stack trace:
+#0 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:47:37 America/Mexico_City] PHP Warning:  Undefined variable $pdo in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:47:37 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php:15
+Stack trace:
+#0 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:47:59 America/Mexico_City] PHP Warning:  Undefined variable $pdo in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:47:59 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php:15
+Stack trace:
+#0 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:48:03 America/Mexico_City] PHP Warning:  Undefined variable $pdo in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:48:03 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php:15
+Stack trace:
+#0 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:49:02 America/Mexico_City] PHP Warning:  Undefined variable $pdo in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:49:02 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php:15
+Stack trace:
+#0 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:49:04 America/Mexico_City] PHP Warning:  Undefined variable $pdo in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[18-Dec-2025 15:49:04 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php:15
+Stack trace:
+#0 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/setup_admin.php on line 15
+[02-Jan-2026 20:38:23 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list' in /home3/alexisa4/public_html/proyecto_lecturas/login.php:18
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/login.php(18): PDO->prepare('SELECT id, nomb...')
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/login.php on line 18
+[02-Jan-2026 20:39:46 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list' in /home3/alexisa4/public_html/proyecto_lecturas/login.php:18
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/login.php(18): PDO->prepare('SELECT id, nomb...')
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/login.php on line 18
+[02-Jan-2026 21:22:38 America/Mexico_City] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home3/alexisa4/public_html/proyecto_lecturas/includes/auth_check.php on line 2
+[02-Jan-2026 21:22:38 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home3/alexisa4/public_html/proyecto_lecturas/catalogo.php:1) in /home3/alexisa4/public_html/proyecto_lecturas/includes/auth_check.php on line 5
+[02-Jan-2026 21:22:49 America/Mexico_City] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home3/alexisa4/public_html/proyecto_lecturas/includes/auth_check.php on line 2
+[02-Jan-2026 21:22:49 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home3/alexisa4/public_html/proyecto_lecturas/catalogo.php:1) in /home3/alexisa4/public_html/proyecto_lecturas/includes/auth_check.php on line 5
+[02-Jan-2026 21:23:09 America/Mexico_City] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home3/alexisa4/public_html/proyecto_lecturas/includes/auth_check.php on line 2
+[02-Jan-2026 21:23:09 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home3/alexisa4/public_html/proyecto_lecturas/catalogo.php:1) in /home3/alexisa4/public_html/proyecto_lecturas/includes/auth_check.php on line 5
+[03-Jan-2026 18:03:21 America/Mexico_City] PHP Warning:  Undefined array key "seccion_e_completada" in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 89
+[03-Jan-2026 18:03:31 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'fecha_actualizacion' in 'field list' in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php:39
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/actividades.php(39): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 39
+[03-Jan-2026 18:03:43 America/Mexico_City] PHP Warning:  Undefined array key "seccion_e_completada" in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 89
+[03-Jan-2026 18:04:40 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'fecha_actualizacion' in 'field list' in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php:39
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/actividades.php(39): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 39
+[03-Jan-2026 18:14:46 America/Mexico_City] PHP Warning:  Trying to access array offset on value of type bool in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 17
+[03-Jan-2026 18:15:52 America/Mexico_City] PHP Warning:  Trying to access array offset on value of type bool in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 17
+[03-Jan-2026 18:15:58 America/Mexico_City] PHP Warning:  Trying to access array offset on value of type bool in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 17
+[03-Jan-2026 18:24:14 America/Mexico_City] PHP Warning:  Trying to access array offset on value of type bool in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 17
+[03-Jan-2026 18:24:55 America/Mexico_City] PHP Warning:  Trying to access array offset on value of type bool in /home3/alexisa4/public_html/proyecto_lecturas/actividades.php on line 17
+[03-Jan-2026 19:24:36 America/Mexico_City] PHP Parse error:  syntax error, unexpected identifier "ver_lectura", expecting "," or ";" in /home3/alexisa4/public_html/proyecto_lecturas/catalogo.php on line 112

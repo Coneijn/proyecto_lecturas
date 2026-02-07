@@ -1,0 +1,185 @@
+/* Variables de Diseño Médico/Académico */
+:root {
+    --primary: #3498db;
+    --primary-dark: #2980b9;
+    --success: #27ae60;
+    --bg-body: #f0f4f8;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --white: #ffffff;
+    --border: #e2e8f0;
+}
+
+/* Estilos Globales */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    margin: 0;
+    padding-bottom: 50px;
+}
+
+/* Contenedor del Stepper (A, B, C, D, E) */
+.stepper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 40px 0 20px 0;
+}
+
+.step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--white);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.step-active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.3);
+    transform: scale(1.1);
+}
+
+/* Tarjeta Principal de Actividades */
+.card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--bg-body);
+    padding-bottom: 15px;
+    margin-top: 0;
+}
+
+/* Estilos para Preguntas */
+.pregunta-item {
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+}
+
+.pregunta-item p {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+/* Inputs y Textareas */
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Sección B: Radio Buttons */
+label {
+    display: block;
+    background: #f8fafc;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 1px solid transparent;
+}
+
+label:hover {
+    background: #edf2f7;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+}
+
+/* Sección C: Huecos (Fill in the blanks) */
+.hueco-input {
+    border: none;
+    border-bottom: 2px solid var(--primary);
+    background: #f0f7ff;
+    width: 140px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--primary-dark);
+    margin: 0 5px;
+    padding: 2px 5px;
+}
+
+.hueco-input:focus {
+    outline: none;
+    background: #e1efff;
+}
+
+/* Sección E: Secuenciación */
+select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-right: 15px;
+    background-color: #fff;
+}
+
+.idea-row {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+/* Botón Enviar */
+.btn-enviar {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 30px auto 0;
+    background-color: var(--success);
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-enviar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .card { padding: 20px; }
+    .stepper { gap: 8px; }
+    .step-circle { width: 30px; height: 30px; font-size: 0.8rem; }
+}
