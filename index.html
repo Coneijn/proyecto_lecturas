@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLCFM | Facultad de Medicina UMSNH</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.cells.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --dark: #070b14;
+            --glass: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Fondo Dinámico */
+        #vanta-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        #vanta-bg::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(7, 11, 20, 0.3) 0%, rgba(7, 11, 20, 0.8) 100%);
+            z-index: -1;
+        }
+
+        /* Estilos Glassmorphism */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.2);
+            transform: translateY(-8px);
+        }
+
+        h1, h2, h3, h4 {
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Navegación */
+        nav {
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7, 11, 20, 0.9);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .umsnh-logo-header {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+        }
+
+        .logo-text { font-weight: 800; font-size: 1.4rem; letter-spacing: 1px; }
+        .logo-accent { color: var(--primary); font-weight: 300; }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 5%;
+            text-align: center;
+        }
+
+        .hero-blur-box {
+            background: rgba(7, 11, 20, 0.75);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 3.5rem 2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            max-width: 900px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            margin: 1.5rem auto;
+            max-width: 650px;
+            color: #e2e8f0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-glow {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+            transition: 0.3s;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Secciones Generales */
+        section { padding: 5rem 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 4rem; font-weight: 800; }
+
+        /* Grid de Módulos */
+        .module-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .module-card h3 { color: var(--primary); margin: 1rem 0; font-size: 1.5rem; }
+        .module-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        .chart-wrapper {
+            width: 100%;
+            height: 300px;
+            margin-top: 2rem;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        /* Estilos para la sección de Texto Académico */
+        .academic-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+        .academic-quote {
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            font-style: italic;
+            color: #fff;
+            margin: 2rem 0;
+            background: rgba(0, 210, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+        }
+        .impact-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 1rem;
+        }
+        .impact-list li {
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .impact-list li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Footer y Colaboradores */
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: #94a3b8;
+            background: rgba(7, 11, 20, 0.95);
+        }
+
+        .collaboration-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .collab-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logos-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4rem; /* Aumentado el espacio entre logos */
+        }
+
+        /* Estilo base para los logos */
+        .collab-logo {
+            height: 90px; /* Tamaño unificado */
+            width: auto;
+            object-fit: contain;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+            filter: grayscale(10%); /* Ligera escala de grises para uniformidad */
+        }
+
+        .collab-logo:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.3));
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .module-grid { grid-template-columns: repeat(2, 1fr); }
+            .full-width { grid-column: span 2; }
+            .profile-container { flex-direction: row; text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="vanta-bg"></div>
+
+    <nav>
+        <div class="brand-container">
+            <img src="assets/img/logo_umsnh.svg" alt="UMSNH" class="umsnh-logo-header">
+            <img src="assets/img/logo_idiomas.png" alt="IDIOMAS" class="umsnh-logo-header">
+            <img src="assets/img/logo_fismat.png" alt="FISMAT" class="umsnh-logo-header">
+            <div class="logo-text">SLCFM <span class="logo-accent">| UMSNH</span></div>
+        </div>
+        <a href="login.php" class="btn-glow" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Iniciar Sesión</a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-blur-box" data-aos="zoom-in">
+            <h1>Software de Lecturas Científicas</h1>
+            <p>
+                Una infraestructura tecnológica de vanguardia para la Facultad de Medicina. 
+                Optimización del análisis crítico mediante algoritmos de evaluación dinámica y herramientas digitales.
+            </p>
+            <a href="#fundamento" class="btn-glow">Conocer el Proyecto</a>
+        </div>
+    </header>
+
+    <section id="fundamento">
+        <h2 class="section-title" data-aos="fade-up">Fundamentación Académica</h2>
+        <div class="glass-card full-width" data-aos="fade-up" style="max-width: 1000px; margin: 0 auto;">
+            
+            <p class="academic-text">
+                En el contexto actual de la educación superior, la comprensión lectora de textos científicos se ha convertido en un activo crítico. 
+                Tradicionalmente, el dominio del lenguaje académico ha sido el pilar del pensamiento clínico; sin embargo, los <strong>nuevos entornos digitales</strong> exigen una actualización metodológica que respete estos fundamentos clásicos, pero los potencie mediante el uso estratégico de la tecnología.
+            </p>
+
+            <div class="academic-quote">
+                "Este proyecto consolida un modelo educativo que preserva las bases tradicionales del aprendizaje científico —lectura profunda, análisis y reflexión— mientras incorpora herramientas tecnológicas con visión de futuro."
+            </div>
+
+            <div class="module-grid" style="margin-top: 3rem;">
+                <div>
+                    <h3 style="color: #fff; margin-bottom: 1.5rem;">Objetivo General</h3>
+                    <p class="academic-text">
+                        Fortalecer la comprensión lectora de artículos científicos mediante un programa estructurado de lecturas guiadas y ejercicios de complejidad progresiva. El fin es que los estudiantes aprendan a utilizar la información de manera <strong>correcta, crítica y responsable</strong> en su formación académica y futura práctica profesional.
+                    </p>
+                </div>
+                <div>
+                    <h3 style="color: #fff; margin-bottom: 1.5rem;">Impacto Educativo</h3>
+                    <ul class="impact-list">
+                        <li>Mayor precisión en la lectura de textos científicos.</li>
+                        <li>Capacidad de interpretar artículos en inglés con criterio académico.</li>
+                        <li>Autonomía progresiva en el análisis de literatura científica.</li>
+                        <li>Mejora en la transferencia del conocimiento a contextos clínicos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p style="text-align: right; margin-top: 2rem; font-size: 1.1rem; color: var(--primary);">
+                <strong>C. D. Laura Elena Chavez Baños</strong> <br>
+                <span style="font-size: 0.9rem; color: #94a3b8; font-weight: normal;">Autora del Proyecto de Lecturas Científicas</span>
+            </p>
+        </div>
+    </section>
+
+    <section id="modulos">
+        <h2 class="section-title" data-aos="fade-up">Arquitectura del Software</h2>
+        <div class="module-grid">
+            <div class="glass-card module-card" data-aos="fade-right">
+                <div class="module-icon">🔒</div>
+                <h3>Gestión de Acceso</h3>
+                <p>Control de privilegios multirrol (Admin/Profesor/Alumno). Seguridad perimetral con encriptación de sesión y validación de estados de cuenta.</p>
+            </div>
+
+            <div class="glass-card module-card" data-aos="fade-left">
+                <div class="module-icon">📚</div>
+                <h3>Catálogo Inteligente</h3>
+                <p>Indexación de artículos científicos con metadatos extendidos. Sistema de bloqueo lógico para evitar duplicidad en evaluaciones finalizadas.</p>
+            </div>
+
+            <div class="glass-card module-card" data-aos="fade-right">
+                <div class="module-icon">⚡</div>
+                <h3>Modo Lectura Pro</h3>
+                <p>Interfaz de baja fatiga visual con cronómetros reactivos para un análisis científico estructurado.</p>
+            </div>
+
+            <div class="glass-card module-card" data-aos="fade-left">
+                <div class="module-icon">⚙️</div>
+                <h3>Motor de Evaluación</h3>
+                <p>Pipeline de 5 niveles: Análisis abierto, opción múltiple, técnica Cloze, vocabulario médico y secuenciación lógica de eventos.</p>
+            </div>
+
+            <div class="glass-card module-card full-width" data-aos="fade-up">
+                <div class="profile-container">
+                    <div style="flex: 1;">
+                        <div class="module-icon">📊</div>
+                        <h3>Panel de Analítica Avanzada</h3>
+                        <p>Visualización de métricas críticas. Nuestro sistema normaliza los resultados en tiempo real para proyectar tendencias de aprendizaje.</p>
+                    </div>
+                    <div style="flex: 1.2; width: 100%;">
+                        <div class="chart-wrapper">
+                            <canvas id="mainChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: rgba(0,0,0,0.4);">
+        <div class="profile-container" data-aos="fade-up">
+            <div class="profile-text">
+                <span style="color: var(--primary); font-weight: 800; letter-spacing: 2px;">AUTHOR & DEVELOPER</span>
+                <h2 style="font-size: 3rem; margin: 0.5rem 0;">Alexis Armando Vargas Cerda</h2>
+                <p style="font-size: 1.3rem; font-weight: 300;">Licenciado en Ciencias Físico Matemáticas</p>
+                <p style="color: #cbd5e1; max-width: 600px;">
+                    Especializado en diseño y desarrollo de software educativo de alto rendimiento. Implementando la visión pedagógica en una herramienta funcional.
+                </p>
+            </div>
+            <div class="glass-card" style="text-align: center; min-width: 250px;">
+                <div style="font-size: 5rem; margin-bottom: 1rem;">⚛️</div>
+                <p style="font-weight: 800; margin: 0;">UMSNH</p>
+                <p style="font-size: 0.8rem; opacity: 0.6;">Ciencias Físico Matemáticas</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="collaboration-section">
+            <p class="collab-title">Una colaboración de:</p>
+            <div class="logos-grid">
+                
+                <div style="text-align:center">
+                    <img src="assets/img/logo_umsnh.svg" alt="Facultad de Medicina" class="collab-logo">
+                    <p style="font-size:0.7rem; margin-top:0.5rem; letter-spacing: 1px;">FACULTAD DE<br>MEDICINA</p>
+                </div>
+
+                <div style="text-align:center">
+                    <img src="assets/img/logo_idiomas.png" alt="Coordinación de Idiomas" class="collab-logo">
+                    <p style="font-size:0.7rem; margin-top:0.5rem; letter-spacing: 1px;">COORDINACIÓN DE<br>IDIOMAS</p>
+                </div>
+
+                <div style="text-align:center">
+                    <img src="assets/img/logo_fismat.png" alt="Facultad Ciencias Físico Matemáticas" class="collab-logo">
+                    <p style="font-size:0.7rem; margin-top:0.5rem; letter-spacing: 1px;">FACULTAD DE FÍSICO<br>MATEMÁTICAS</p>
+                </div>
+            </div>
+        </div>
+
+        <p><strong>SLCFM | UMSNH</strong> v2.0 - Morelia, Michoacán 2026</p>
+        <p style="font-size: 0.8rem;">Desarrollado con rigor científico por Alexis Armando Vargas Cerda.</p>
+    </footer>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Vanta Cells: Configuración visual
+        VANTA.CELLS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            size: 2.50,          
+            speed: 0.80,         
+            color: 0x114a6e,     
+            backgroundColor: 0x070b14
+        });
+
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Base', 'Fase 1', 'Fase 2', 'Fase 3', 'Actual'],
+                datasets: [{
+                    label: 'Eficiencia',
+                    data: [5, 6.8, 7.5, 9.2, 9.8],
+                    borderColor: '#00d2ff',
+                    backgroundColor: 'rgba(0, 210, 255, 0.2)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { 
+                        beginAtZero: true, max: 10,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: { 
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

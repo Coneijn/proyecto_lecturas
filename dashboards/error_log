@@ -1,0 +1,15 @@
+[07-Feb-2026 08:46:27 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'orden_correcto' in 'field list' in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php:74
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php(74): PDO->prepare('SELECT id, idea...')
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php on line 74
+[07-Feb-2026 08:46:35 America/Mexico_City] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'orden_correcto' in 'field list' in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php:74
+Stack trace:
+#0 /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php(74): PDO->prepare('SELECT id, idea...')
+#1 {main}
+  thrown in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php on line 74
+[07-Feb-2026 09:03:02 America/Mexico_City] PHP Warning:  Undefined array key "revisado" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/revisar_resultado_alumno.php on line 147
+[07-Feb-2026 09:15:12 America/Mexico_City] PHP Parse error:  syntax error, unexpected end of file, expecting "elseif" or "else" or "endif" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/ver_resultado.php on line 354
+[07-Feb-2026 09:15:42 America/Mexico_City] PHP Parse error:  syntax error, unexpected end of file, expecting "elseif" or "else" or "endif" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/ver_resultado.php on line 354
+[07-Feb-2026 09:15:45 America/Mexico_City] PHP Parse error:  syntax error, unexpected end of file, expecting "elseif" or "else" or "endif" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/ver_resultado.php on line 354
+[07-Feb-2026 09:15:46 America/Mexico_City] PHP Parse error:  syntax error, unexpected end of file, expecting "elseif" or "else" or "endif" in /home3/alexisa4/public_html/proyecto_lecturas/dashboards/ver_resultado.php on line 354
